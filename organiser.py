@@ -1,6 +1,8 @@
 import argparse
 import pathlib
 
+import shutil
+
 import sys
 
 FILE_TYPE_MAP={
@@ -15,13 +17,22 @@ def organize_directory(source_path:pathlib.Path):
 
     '''scan as dir and orgnaise the file according to their types'''
 
-    print(f"Organizing files is:{source_path}")
+    print(f"Organizing files in:{source_path}")
 
     for item in source_path.iterdir():
 
         if item.is_file():
-            file_extension=item.suffix
 
+            file_extension=item.suffix.lower()
+
+            print(f"File Name:{item.name}, Extension :{file_extension}")
+
+            destination_folder_name='Other'
+
+            for category, extensions in FILE_TYPE_MAP.items():
+                if file_extension in extensions:
+                    destination_folder_name=category
+                    break
         pass
 
 if __name__=="__main__":
@@ -40,4 +51,6 @@ if __name__=="__main__":
     print(f"organise file in: {source_path}")
 
     organize_directory(source_path)
+
+
 
